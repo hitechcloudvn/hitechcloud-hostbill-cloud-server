@@ -1,11 +1,18 @@
-# HiTechCloud Máy chủ đám mây (Cloud VPS, Cloud Server, VM, OpenClaw) cho HostBill
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Cloud Server cho HostBill: Bán và quản lý Cloud Server của HiTechCloud ngay trong HostBill"></p>
 
-[English](README.md)
+# HiTechCloud Cloud Server cho HostBill
 
-Module Hosting HostBill `hitechcloud_cloudserver` kèm widget trang khách: bán lại dịch vụ **Máy chủ đám mây (Cloud VPS, Cloud Server, VM, OpenClaw)** của
-HiTechCloud qua User API công khai của my.hitechcloud.vn. Cần plugin lõi
-[hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core) (thông tin đăng nhập, HTTP client dùng SDK PHP
-chính thức, nhập sản phẩm, đồng bộ cron).
+[English](README.md) · **Tiếng Việt**
+
+Module Hosting HostBill `hitechcloud_cloudserver` kèm widget ở trang khách, dành cho đại lý HiTechCloud. Phạm vi gồm Cloud VPS, Cloud Server, VM và OpenClaw, làm việc qua User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn). Thông tin đăng nhập, HTTP client, nhập sản phẩm và đồng bộ cron nằm ở plugin lõi [hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core), cần cài trước.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-hostbill-cloud-server-vi.pptx), [PDF](docs/presentation/hitechcloud-hostbill-cloud-server-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Module HostBill làm được gì: Đặt đơn tự động; Nguồn và console; Cài lại và cứu hộ; Gia hạn; Tạm ngưng kèm tắt máy; Thao tác được bảo vệ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Kích hoạt tài khoản → Gửi đơn → Trả bằng số dư → Bàn giao máy chủ"></p>
 
 ## Ánh xạ hàm
 
@@ -28,11 +35,11 @@ Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó c�
 
 | Khoá | Thao tác | Ai dùng | Route upstream |
 |---|---|---|---|
-| `start` | Bật máy | khách | `POST /service/@id/vms/@vmid/start` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `stop` | Tắt máy (cưỡng bức) | khách | `POST /service/@id/vms/@vmid/stop` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `shutdown` | Tắt máy an toàn | khách | `POST /service/@id/vms/@vmid/shutdown` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `reboot` | Khởi động lại | khách | `POST /service/@id/vms/@vmid/reboot` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `reset` | Reset cứng | khách | `POST /service/@id/vms/@vmid/reset` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
+| `start` | Bật máy | khách | `POST /service/@id/vms/@vmid/start` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `stop` | Tắt máy (cưỡng bức) | khách | `POST /service/@id/vms/@vmid/stop` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `shutdown` | Tắt máy an toàn | khách | `POST /service/@id/vms/@vmid/shutdown` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `reboot` | Khởi động lại | khách | `POST /service/@id/vms/@vmid/reboot` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `reset` | Reset cứng | khách | `POST /service/@id/vms/@vmid/reset` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
 | `resetpwd` | Đặt lại mật khẩu root | khách | `POST /service/@id/vms/@vmid/resetpwd` |
 | `rebuild` | Cài lại hệ điều hành | khách | `POST /service/@id/vms/@vmid/rebuild` |
 | `console` | Mở console | khách | `GET /service/@id/vms/@vmid/console` |
@@ -57,12 +64,12 @@ Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó c�
 | Option | Ý nghĩa |
 |---|---|
 | Upstream product ID | Mã sản phẩm HiTechCloud |
-| Billing cycle | `auto` = theo chu kỳ tài khoản, hoặc cố định chu kỳ upstream |
+| Upstream billing cycle | `auto` = theo chu kỳ tài khoản, hoặc cố định chu kỳ upstream |
 | On suspend | `local` hoặc `poweroff` (chỉ khi dịch vụ hỗ trợ) |
 | On terminate | `end` hoặc `immediate` |
-| Auto-pay upstream | Trả hoá đơn upstream bằng số dư |
+| Pay upstream invoices from credit | Trả hoá đơn upstream bằng số dư |
 | Client actions | Hiện thao tác cho khách |
-| Option map | `tên option HostBill = mã custom field upstream`, mỗi dòng một cặp |
+| Configurable option map | `biến option=mã custom field upstream`, các cặp cách nhau bằng `;` |
 
 ## Phát triển
 
@@ -72,3 +79,7 @@ rồi chạy `core/includes/modules/Other/hitechcloud_reseller/vendor/bin/phpuni
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
